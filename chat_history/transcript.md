@@ -162,3 +162,14 @@ Requested a separate executive copy of `DOC_binar/account.xlsx` with a new `Tota
 
 1. Planned and delivered `data/account_Total_Report.xlsx` (`715,023` bytes, copied to `DOC_binar/account_Total_Report.xlsx` and Desktop) with `Total` as the first tab and all 4 evidence tabs preserved intact.
 2. Verified live formulas, `0.00 / 0.00 / 0.00` control checks, visual layout (no clipping/`###`, landscape fit-to-1-page width), and pushed to `kurbanovabdulhakim/BINAR`.
+
+
+## Turn 7 (2026-12-21): User
+
+Fixed double-counted `Sheet1` subtotal row `1170` in `Total` (`$3:$1169`), verified all 18 returns (`-46,108,302.72`) with reverse math proof, ran deep forensic audit across all `Order_Match` lines, and applied verified `N-to-1` (29 lines / `98.79M`) and cross-name `1-to-1` (36 pairs / `18.98M`) matching passes with 0 false positives.
+
+### Assistant Summary (2026-12-21)
+
+- `Order_Match` (`1,408` lines): direct matched jumped from `82.6%` to **`89.2%`** (`1,575.87M / 1,766.33M`); `S1 Only (M-D)` dropped from `95` (`175.59M`) to **`46` (`57.82M`)**.
+- `Total` (`341` docs): `164` Совпало, `31` сдвиг/близко/вкл. доставку, `82` Частично / разница, `44` Нет в бухг., `20` Возврат / Взаимозачёт; all control checks **`0.00 / 0.00 / 0.00`**.
+- Synced `account.xlsx` and `account_Total_Report.xlsx` to `DOC_binar`, Desktop, and `kurbanovabdulhakim/BINAR`.

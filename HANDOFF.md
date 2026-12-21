@@ -71,11 +71,10 @@ The 2026-12-21 rebuild of `data/account.xlsx` was executed via C#/.NET (PowerShe
 - Update `scripts/apply_normalization.py`, `scripts/update_reconciliation.py`, and `scripts/build_order_match.py` on a machine with Python to mirror the 2026-12-21 workbook logic.
 - Review the remaining `Review Diff` lines without an automatic `Audit Note` (`24 / 50`).
 
-## Executive management report (`data/account_Total_Report.xlsx`, Added 2026-12-21)
+## Executive management report (`data/account_Total_Report.xlsx`, Updated 2026-12-21)
 
-Created a separate copy `data/account_Total_Report.xlsx` (`715,023` bytes; also saved at `c:\GitHub\DOC_binar\account_Total_Report.xlsx` and Desktop) leaving `data/account.xlsx` untouched. Adds a first sheet **`Total`** built on `Sheet2` (341 unique PDF invoices) vs `Sheet1`:
-- **Block 1 (`A4:D12`)**: Overall vs comparable Mar–Dec 2026 totals (`S1 All = 1,907,684,446.72`, minus Jan–Feb `-286,194,308.75`, minus no-date row 1169 `-9,400.00`, `S1 M-D = 1,621,480,737.97`, `S2 = 1,766,326,014.03`, net diff `-144,845,276.06`).
-- **Block 2 (`F4:J12`)**: Live formula bridge against `Order_Match` (`Matched* = 795`, `Review Diff = 50`, `S2 Only = 431`, `S2 Rounding = 86`, `S1 Only (M-D) = 95`), control checks `0.00 / 0.00 / 0.00`.
-- **Block 3 (`A14:J29`)**: Monthly breakdown (`2026-01` – `2026-12` + `Без даты`).
-- **Block 4 (`A32:J378`, AutoFilter `A33:J374`)**: Invoice-level reconciliation (`341` docs: `145` Совпало, `26` сдвиг/близко/вкл. доставку, `93` Частично / разница, `59` Нет в бухг., `18` Возврат) + unassigned `Sheet1` control line (`175,586,877.85`) and `0.00` check rows.
-- **Block 5 (`A380:J392`)**: Top-10 unassigned `Sheet1` rows (`134,513,148.35`, `76.6%` of unassigned total), highlighting `Гвоздь 100мм`/`70мм` (`50.37M` + `32.93M` = 3 consolidated PDF orders `S111143 + S112005 + S112281`).
+Created/updated `data/account_Total_Report.xlsx` (`711,367` bytes; also saved at `c:\GitHub\DOC_binar\account_Total_Report.xlsx` and Desktop) alongside `data/account.xlsx` (`Order_Match`: **1,408 data lines**). Added two verified matching passes (**0 false positives**):
+- **`Matched (Multi-Order)` (`N-to-1`)**: **29 lines** (10 exact `0.00` groups consolidating multiple `Sheet2` orders into 1 `Sheet1` row, **`98,786,200.00`**, incl. `Гвоздь 100мм` `50.37M`, `Гвоздь 70мм` `32.93M`, `Фанера OSB 9мм` `7.40M`, `Akfix` `2.88M`, `Дюбель 6x40` `2.40M`, `Грунтовка` `1.04M`, `Профиль J 60x27` `0.97M`, `Гвоздь 150мм` `0.20M`, `Коронка 70мм` `0.18M`, `Саморез 30мм` `0.12M`).
+- **`Matched (Alt Name)` (`1-to-1`)**: **36 verified cross-name pairs** (`18,979,012.20` vs `18,979,068.00`).
+- Updated `Order_Match` direct match rate: **1,575,869,658.25 / 1,766,326,014.03 (89.2%)** (`S2 Only`: `366` lines / `190.96M`; `S1 Only (M-D)`: `46` lines / `57.82M`).
+- Updated `Total` sheet: all `Sheet1` formula ranges strictly bounded to **`$3:$1169`** (excluding subtotal row `1170`), control checks **`0.00 / 0.00 / 0.00`**. `341` docs: **`164`** Совпало, **`31`** сдвиг/близко/вкл. доставку, **`82`** Частично / разница, **`44`** Нет в бухг., **`20`** Возврат / Взаимозачёт. Top-10 unassigned `Sheet1` block covers **`48,075,817.85` (83.1% of `57.82M`)**.
