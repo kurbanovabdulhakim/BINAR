@@ -136,3 +136,19 @@ Both **`Order_Match`** (order-by-order) and **`Reconciliation`** (product-level 
 https://github.com/kurbanovabdulhakim/BINAR
 Так, синхронизирую все эти данные, которые мы только что сейчас доработали в этом Githab-репозитории.
 Все мои запросы, все весь наш чат, которым мы только сейчас пообщались, и сделай так, чтобы в случае чего, когда я всё это открою репозитории у себя в другом компьютере, на рабочем компьютере, я мог прямо продолжить этот чат, а не всё это открывать и дорабатывать заново. /using-superpowers
+
+
+---
+
+## Turn 5 (2026-12-21): User
+
+Read `AGENTS.md`, `HANDOFF.md`, and `chat_history/transcript.md` first, then continue from where we left off on `data/account.xlsx`. (Subsequently pointed to `kurbanovabdulhakim/BINAR`, switched to Russian, and requested updating `DOC_binar/account.xlsx` using the newly expanded `DOC_binar/DUNYABUNYA_Buyurtmalar_2026.xlsx` containing 3 new PDFs for Oct 24–31, Nov, and Dec 1–14, 2026, then syncing back to `kurbanovabdulhakim/BINAR`.)
+
+### Assistant Summary (2026-12-21)
+
+1. Audited the 43 baseline `Review Diff` lines in `Order_Match`: found 16 lines with folded `Доставка` (`4,667,368` UZS), 4 lines with folded `Yaxlitlash` rounding, 4 lines in `S11524` with 15%–18% supplier discounts, plus major unmatched pairs (`S39651`, `S77163`, `S12712`+`S13575`, `S05452`, `S00511`, `S100588`).
+2. Imported all **1,392** rows (`03.03.2026 – 14.12.2026`, **`1,766,326,014.03`**) from `DUNYABUNYA_Buyurtmalar_2026.xlsx` (`Tovarlar`) into `Sheet2` (`A1:W1394`), mapping all **53 new raw product names** (`0` unmapped).
+3. Rebuilt `Order_Match` (`A1:T1459`, **Mar–Dec 2026**, Pass 2 `-5..+25` days, new column `T` `Audit Note` flagging `26/50` `Review Diff` lines): `703` Exact, `80` Date Shift, `12` Close, `50` Review Diff, `86` S2 Rounding, `431` S2 Only, `95` S1 Only (M-D).
+4. Rebuilt `Reconciliation` (`A1:AB411`, **Mar–Dec 2026**, live formulas + cached values): `409` items (`299` common, `148` Exact, `37` Close, `110` Review Diff); `Sheet1` (Mar–Dec) matched **99.8%**, `Sheet2` matched **97.2%**.
+5. Key Nov–Dec findings: `Гвоздь 100мм` (`50.37M`, `5,140 кг`) and `Гвоздь 70мм` (`32.93M`, `3,360 кг`) each combine 3 orders (`S111143`, `S112005`, `S112281`) into 1 `Sheet1` row on `2026-11-20`; `Фанера ламинированная 18мм` shows `S112153` (`188 шт`) minus return `S114397` (`-48 шт`) = `140 шт` in `Sheet1`, while replacement `S114398` (`+48 шт`, `+19.2M`) and late orders `S118814`, `S120254`, `S122494`, `S124578` are pending in `Sheet1`.
+6. Synced updated `data/account.xlsx`, `HANDOFF.md`, and `chat_history/transcript.md` to `kurbanovabdulhakim/BINAR` (`account_backup_original.xlsx` untouched).
